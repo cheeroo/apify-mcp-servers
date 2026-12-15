@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cheeroo/gov-tenders-mcp-server",
+  "title": "Government Tenders & Public Procurement MCP Server",
+  "description": "Live public tenders & RFPs from US SAM.gov, USAspending, UK Contracts Finder, EU TED & FR BOAMP.",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/cheeroo/gov-tenders-mcp-server",
+  "icons": [
+    {
+      "src": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OUX6v3xrnkj6ri782-actor-dx4Q8kCka0T429NXp-ng8i7we1RS-gov-tenders-mcp-server.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cheeroo--gov-tenders-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token for Standby MCP billing ($0.01-$0.02/tool call; free $5/mo Apify tier included).",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_api_token}",
+          "variables": {
+            "apify_api_token": {
+              "description": "Your personal Apify API token from https://console.apify.com/settings/integrations",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "apify_api_..."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "hosting": "apify-standby",
+      "actorId": "dx4Q8kCka0T429NXp",
+      "pricingModel": "pay-per-event",
+      "tools": [
+        "list_supported_portals",
+        "search_government_tenders",
+        "search_us_federal_awards",
+        "search_eu_fr_public_procurement",
+        "get_procurement_market_summary"
+      ]
+    }
+  }
+}

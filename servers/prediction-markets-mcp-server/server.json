@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cheeroo/prediction-markets-mcp-server",
+  "title": "Polymarket & Kalshi Prediction Markets MCP Server",
+  "description": "Real-time Polymarket & Kalshi prediction markets: trending odds, orderbooks & cross-venue spreads.",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/cheeroo/prediction-markets-mcp-server",
+  "icons": [
+    {
+      "src": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OUX6v3xrnkj6ri782-actor-QUmEbt0gI11F7EyKp-7AbZuybU3E-prediction-markets-mcp-server.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cheeroo--prediction-markets-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token for Standby MCP billing ($0.01-$0.02/tool call; free $5/mo Apify tier included).",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_api_token}",
+          "variables": {
+            "apify_api_token": {
+              "description": "Your personal Apify API token from https://console.apify.com/settings/integrations",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "apify_api_..."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "hosting": "apify-standby",
+      "actorId": "QUmEbt0gI11F7EyKp",
+      "pricingModel": "pay-per-event",
+      "tools": [
+        "get_trending_prediction_markets",
+        "search_prediction_markets",
+        "get_market_details",
+        "get_event_markets_breakdown",
+        "get_orderbook_depth",
+        "compare_cross_platform_odds"
+      ]
+    }
+  }
+}

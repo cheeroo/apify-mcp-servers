@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cheeroo/sec-edgar-mcp-server",
+  "title": "SEC EDGAR MCP Server",
+  "description": "Live SEC EDGAR filings (10-K, 10-Q, 8-K), US-GAAP XBRL financials, EFTS search & Form 4 trades.",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/cheeroo/sec-edgar-mcp-server",
+  "icons": [
+    {
+      "src": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OUX6v3xrnkj6ri782-actor-s9XZDnZgbWTfVZ1tl-VasE1oEc6k-sec-edgar-mcp-server.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cheeroo--sec-edgar-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token for Standby MCP billing ($0.01-$0.02/tool call; free $5/mo Apify tier included).",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_api_token}",
+          "variables": {
+            "apify_api_token": {
+              "description": "Your personal Apify API token from https://console.apify.com/settings/integrations",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "apify_api_..."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "hosting": "apify-standby",
+      "actorId": "s9XZDnZgbWTfVZ1tl",
+      "pricingModel": "pay-per-event",
+      "tools": [
+        "resolve_company_cik",
+        "get_company_filings",
+        "get_financial_statements",
+        "search_sec_filings",
+        "get_insider_transactions",
+        "compare_companies_financials"
+      ]
+    }
+  }
+}

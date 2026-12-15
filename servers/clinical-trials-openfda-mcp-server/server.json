@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cheeroo/clinical-trials-openfda-mcp-server",
+  "title": "ClinicalTrials.gov & OpenFDA MCP Server",
+  "description": "Live ClinicalTrials.gov v2 studies & FDA OpenFDA drug labels, FAERS events, approvals & recalls.",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/cheeroo/clinical-trials-openfda-mcp-server",
+  "icons": [
+    {
+      "src": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OUX6v3xrnkj6ri782-actor-LADth1ZfjSCtKDKib-4Dcd7Uhrhg-clinical-trials-openfda-mcp-server.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cheeroo--clinical-trials-openfda-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token for Standby MCP billing ($0.01-$0.025/tool call; free $5/mo Apify tier included).",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_api_token}",
+          "variables": {
+            "apify_api_token": {
+              "description": "Your personal Apify API token from https://console.apify.com/settings/integrations",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "apify_api_..."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "hosting": "apify-standby",
+      "actorId": "LADth1ZfjSCtKDKib",
+      "pricingModel": "pay-per-event",
+      "tools": [
+        "search_clinical_trials",
+        "get_clinical_trial_details",
+        "search_fda_drug_labels",
+        "get_fda_adverse_events",
+        "search_fda_recalls_and_approvals",
+        "run_drug_regulatory_dossier"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cheeroo/ats-jobs-mcp-server",
+  "title": "ATS Jobs MCP Server (Greenhouse, Lever, Ashby)",
+  "description": "Live Greenhouse, Lever, Ashby & SmartRecruiters job boards: search roles, salaries & hiring pace.",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/cheeroo/ats-jobs-mcp-server",
+  "icons": [
+    {
+      "src": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OUX6v3xrnkj6ri782-actor-TkZAIMBP9egmNcGwH-cr3svjjB4M-ats-jobs-mcp-server.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cheeroo--ats-jobs-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token for Standby MCP billing ($0.01-$0.02/tool call; free $5/mo Apify tier included).",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_api_token}",
+          "variables": {
+            "apify_api_token": {
+              "description": "Your personal Apify API token from https://console.apify.com/settings/integrations",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "apify_api_..."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "hosting": "apify-standby",
+      "actorId": "TkZAIMBP9egmNcGwH",
+      "pricingModel": "pay-per-event",
+      "tools": [
+        "list_curated_company_boards",
+        "get_company_jobs",
+        "search_jobs_across_boards",
+        "get_job_details",
+        "analyze_company_hiring_signals"
+      ]
+    }
+  }
+}
